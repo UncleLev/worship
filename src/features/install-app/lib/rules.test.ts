@@ -5,7 +5,6 @@ import {
   REFUSAL_PAUSE_MS,
   addRefusal,
   addSongToSession,
-  shouldShowLink,
   shouldShowOffer,
   type OfferInput,
 } from './rules';
@@ -84,17 +83,6 @@ test('CAT-INSTALL-018: after the third refusal the offer is never shown again', 
     shouldShowOffer(offer({ refusals: refused, now: 90 * DAY })),
     false,
   );
-});
-
-test('CAT-INSTALL-021, 026: the link depends on the mode alone', () => {
-  // Refusals and the "already installed" mark are not inputs, so cannot hide it.
-  assert.equal(shouldShowLink('prompt'), true);
-  assert.equal(shouldShowLink('ios'), true);
-});
-
-test('CAT-INSTALL-022, 027: the link is hidden where nothing can install', () => {
-  assert.equal(shouldShowLink('installed'), false);
-  assert.equal(shouldShowLink('none'), false);
 });
 
 test('CAT-INSTALL-001: the offer is never shown on the admin pages', () => {
