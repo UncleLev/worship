@@ -2,6 +2,8 @@ import '@/shared/styles/global.scss';
 import type { Metadata, Viewport } from 'next';
 import { Montserrat } from 'next/font/google';
 
+import { CAPTURE_SCRIPT, InstallOffer } from '@/features/install-app';
+
 const inter = Montserrat({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
@@ -10,6 +12,7 @@ export const metadata: Metadata = {
     template: '%s | Worship',
   },
   description: 'Міні пісеник',
+  manifest: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/manifest.webmanifest`,
 };
 
 export const viewport: Viewport = {
@@ -43,11 +46,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ua">
+    <html lang="uk">
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: CAPTURE_SCRIPT }} />
       </head>
-      <body className={inter.className}>{children}</body>
+      <body className={inter.className}>
+        {children}
+        <InstallOffer />
+      </body>
     </html>
   );
 }

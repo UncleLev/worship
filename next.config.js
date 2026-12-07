@@ -13,4 +13,8 @@ const nextConfig = {
   },
 };
 
+// Available to the browser and to metadata, so the manifest link includes the
+// base path when the deploy sets one (configure-pages injects `basePath`).
+nextConfig.env.NEXT_PUBLIC_BASE_PATH = nextConfig.basePath || '';
+
 module.exports = nextConfig;

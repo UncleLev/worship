@@ -12,6 +12,8 @@ import { getFirstTextBlock } from '@/shared/lib/text';
 import { fetchSongs, fetchSongById } from '@/entities/song/api/supabase';
 import { parseSongRow } from '@/entities/song/lib/parser';
 
+import { TrackSongOpen } from '@/features/install-app';
+
 export async function generateStaticParams() {
   const rows = await fetchSongs();
   return rows.map((row) => ({
@@ -56,6 +58,7 @@ export default async function Song({
   const song = parseSongRow(row, row.sort_order) as SongType;
   return (
     <div className={''}>
+      <TrackSongOpen songId={String(row.id)} />
       <div className={styles.header}>
         <ArrowBack />
         <SongNumber sortOrder={row.sort_order} songId={row.id} />

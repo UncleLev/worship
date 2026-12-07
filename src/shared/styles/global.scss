@@ -21,6 +21,11 @@ body {
   border-color: color(border-default) !important;
 }
 
+// Room for the install panel at the end of a page (features/install-app).
+body {
+  padding-bottom: var(--install-panel-height, 0px);
+}
+
 a {
   color: inherit;
   text-decoration: none;
