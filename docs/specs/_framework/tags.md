@@ -15,6 +15,7 @@ Behavior index. A tag names a kind of behavior so people and AI can find every s
 | device-memory | Remembers a choice or state on this device between visits |
 | double-submit | Repeated taps on the same action |
 | hidden-entry | The secret gesture that leads to the admin area |
+| invitation | Whether the app proposes something to the user unprompted |
 | narrow-screen | Behavior specific to narrow (phone) screens |
 | network-failure | Losing the connection in the middle of an action |
 | offline | Works without a network connection |
