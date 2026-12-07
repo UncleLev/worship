@@ -9,7 +9,7 @@ File: `public/manifest.webmanifest`. Replaces `src/app/_manifest.ts`.
 | `lang` | `uk` |
 | `start_url`, `scope` | `./` |
 | `display` | `standalone` |
-| `background_color`, `theme_color` | `#2f2c68` (start of the icon gradient) |
+| `background_color`, `theme_color` | `#000000` (black system bars) |
 
 | Icon | `sizes` | `purpose` |
 |---|---|---|
@@ -17,6 +17,6 @@ File: `public/manifest.webmanifest`. Replaces `src/app/_manifest.ts`.
 | `favicon-512x512.png` | 512x512 | `any` |
 | `favicon-512x512.png` | 512x512 | `maskable` |
 
-The logo already fits inside the maskable safe zone. The page-level `themeColor` in the root layout keeps controlling the toolbar colour. The iPhone home screen icon comes from `src/app/apple-icon.png`.
+The logo already fits inside the maskable safe zone. The page-level `themeColor` in the root layout is also black, for the status bar and the browser toolbar. The iPhone home screen icon comes from `src/app/apple-icon.png`.
 
 The `<link rel="manifest">` address must include the base path when there is one.
