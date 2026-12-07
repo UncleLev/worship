@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react';
 
+import { safeStorage } from './safe-storage';
+
 interface UseScrollRestoreConfig {
   data: unknown[];
   storageKey?: string;
@@ -15,9 +17,10 @@ export function useScrollRestore({
 
   useEffect(() => {
     if (data.length === 0) return;
-    const savedId = sessionStorage.getItem(storageKey);
+    const session = safeStorage('sessionStorage');
+    const savedId = session.getItem(storageKey);
     if (savedId) {
-      sessionStorage.removeItem(storageKey);
+      session.removeItem(storageKey);
       const el = listRef.current?.querySelector(
         `[${dataAttribute}="${savedId}"]`,
       );
@@ -28,7 +31,7 @@ export function useScrollRestore({
   }, [data, storageKey, dataAttribute]);
 
   const saveScrollId = (id: string | number) => {
-    sessionStorage.setItem(storageKey, String(id));
+    safeStorage('sessionStorage').setItem(storageKey, String(id));
   };
 
   return { listRef, saveScrollId };

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { SearchBar, useSearchSongs } from '@/features/search-songs';
 import { Filter, FilterEnum } from '@/features/filter-songs';
 import { SongListItem, useSongList } from '@/entities/song';
+import { InstallLink } from '@/features/install-app';
 
 import { ResetIcon } from '@/shared/ui/icons';
 import { useSecretPattern } from '@/shared/lib/use-secret-pattern';
@@ -45,6 +46,7 @@ export default function SongList() {
           />
           <Filter activeFilter={filter} onChange={handleFilter} />
         </div>
+        <InstallLink />
         <div ref={listRef} className={styles.page__list}>
           {data.map((song) => (
             <div

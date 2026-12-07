@@ -59,6 +59,8 @@ const TonalitySelect = ({
           overlay: {
             position: 'fixed',
             backgroundColor: 'rgb(65 65 65 / 75%)',
+            // Above the install panel (features/install-app).
+            zIndex: 1000,
           },
         }}
         contentLabel="Tonality select"
