@@ -1,16 +1,20 @@
 import { useEffect, useState } from 'react';
 
 import supabase from '@/shared/lib/supabase-browser';
+import { safeStorage } from '@/shared/lib/safe-storage';
 
 import type { SongEntry } from './types';
 
 const CACHE_PREFIX = 'songs_cache_';
 const CACHE_KEY = `${CACHE_PREFIX}${process.env.NEXT_PUBLIC_BUILD_ID ?? 'dev'}`;
 
+const local = safeStorage('localStorage');
+
 function purgeOldCaches() {
-  Object.keys(localStorage)
+  local
+    .keys()
     .filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_KEY)
-    .forEach((k) => localStorage.removeItem(k));
+    .forEach((k) => local.removeItem(k));
 }
 
 export function useSongList(): { songs: SongEntry[] } {
@@ -19,7 +23,7 @@ export function useSongList(): { songs: SongEntry[] } {
   useEffect(() => {
     purgeOldCaches();
 
-    const cached = localStorage.getItem(CACHE_KEY);
+    const cached = local.getItem(CACHE_KEY);
     if (cached) {
       try {
         const { songs: cachedSongs } = JSON.parse(cached);
@@ -39,7 +43,7 @@ export function useSongList(): { songs: SongEntry[] } {
           num: r.sort_order as number,
         }));
         setSongs(entries);
-        localStorage.setItem(CACHE_KEY, JSON.stringify({ songs: entries }));
+        local.setItem(CACHE_KEY, JSON.stringify({ songs: entries }));
       });
   }, []);
 

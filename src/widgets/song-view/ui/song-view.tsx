@@ -6,6 +6,7 @@ import { SongBlock } from '@/entities/song';
 import { TonalitySelect } from '@/features/select-tonality';
 
 import { ChordIcon } from '@/shared/ui/icons';
+import { safeStorage } from '@/shared/lib/safe-storage';
 
 import { SongType } from '@/entities/song/model/types';
 
@@ -27,13 +28,13 @@ const SongView = ({ className, song }: SongViewType) => {
 
   const handleHideChords = () => {
     setHideChords((state) => {
-      localStorage.setItem(hideKey, JSON.stringify(!state));
+      safeStorage('localStorage').setItem(hideKey, JSON.stringify(!state));
       return !state;
     });
   };
 
   useLayoutEffect(() => {
-    const hide = localStorage.getItem(hideKey) !== 'false';
+    const hide = safeStorage('localStorage').getItem(hideKey) !== 'false';
     setHideChords(hide);
     setSelectedKey(song.key);
   }, [song.key]);
