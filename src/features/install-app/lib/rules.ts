@@ -47,9 +47,3 @@ export function shouldShowOffer(input: OfferInput): boolean {
   if (input.alreadyInstalled) return false;
   return refusalAllowsOffer(input.refusals, input.now);
 }
-
-// The song list link does not depend on refusals or on the "already installed"
-// mark (CAT-INSTALL-021, 026); only on whether installation is possible.
-export function shouldShowLink(mode: InstallMode): boolean {
-  return isInstallable(mode);
-}

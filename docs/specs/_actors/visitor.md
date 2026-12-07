@@ -20,7 +20,7 @@ Nothing. No account, no sign-in.
 - Show or hide chords — CAT-VIEW-R02
 - Transpose chords to another key — CAT-VIEW-R03
 - Share a song link — CAT-VIEW-R05
-- Install the songbook, or refuse the offer — CAT-INSTALL-R04, CAT-INSTALL-R05, CAT-INSTALL-R06
+- Install the songbook, or refuse the offer — CAT-INSTALL-R04, CAT-INSTALL-R05
 - Make the secret gesture that leads to the sign-in form — ADM-ACCESS-R01
 
 ## Cannot do

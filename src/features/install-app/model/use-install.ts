@@ -40,23 +40,19 @@ type InstallSnapshot = {
   sessionSongs: string[];
   refusals: Refusals;
   alreadyInstalled: boolean;
-  // The song list link asked for the manual steps.
-  linkStepsOpen: boolean;
 };
 
 // Rendered on the server and during hydration: nothing can be installed yet,
-// so no offer and no link are rendered until the browser says otherwise.
+// so no offer is rendered until the browser says otherwise.
 const SERVER_SNAPSHOT: InstallSnapshot = {
   mode: 'none',
   storageAvailable: false,
   sessionSongs: [],
   refusals: NO_REFUSALS,
   alreadyInstalled: false,
-  linkStepsOpen: false,
 };
 
 let cache: InstallSnapshot | null = null;
-let linkStepsOpen = false;
 
 function compute(): InstallSnapshot {
   const storageAvailable = isStorageAvailable();
@@ -75,7 +71,6 @@ function compute(): InstallSnapshot {
     sessionSongs: getSessionSongs(),
     refusals: getRefusals(),
     alreadyInstalled: isAlreadyInstalledMarked(),
-    linkStepsOpen,
   };
 }
 
@@ -136,12 +131,6 @@ export function recordRefusal(): void {
 
 export function markAlreadyInstalled(): void {
   setAlreadyInstalledMarked();
-  notify();
-}
-
-export function setLinkStepsOpen(open: boolean): void {
-  if (open === linkStepsOpen) return;
-  linkStepsOpen = open;
   notify();
 }
 

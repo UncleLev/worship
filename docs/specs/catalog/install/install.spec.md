@@ -4,7 +4,7 @@ title: App installation
 summary: Offers a visitor who reads more than one song to install the songbook on the device, so the song list is not lost.
 domain: catalog
 tags: [device-memory, double-submit, invitation]
-version: 0.3.0
+version: 0.4.0
 status: draft
 related: [CAT-SEARCH, CAT-VIEW]
 ---
@@ -17,7 +17,7 @@ A visitor often loses the address of the songbook. Installing it puts the songbo
 ## Scope
 **In scope:**
 - The install offer, when it is shown and when it is not
-- Refusing the offer, and installing later after a refusal or an accidental tap
+- Refusing the offer
 - Starting installation, including devices where the visitor has to do it by hand
 - Phones, tablets and laptops alike
 - A hint inside a messenger's own browser
@@ -30,6 +30,7 @@ A visitor often loses the address of the songbook. Installing it puts the songbo
 - Removing the installed app
 - Offering installation in the admin area
 - Remembering refusals across devices or browsers, or after the visitor clears site data
+- Starting installation from anywhere but the offer, for example a link on the song list; the visitor installs from the browser's own settings
 - Installing by hand anywhere but iPhone and iPad, for example Safari on a Mac or Firefox on Android
 
 ## Actors
@@ -47,8 +48,7 @@ What the feature does, one line per rule. The rules below are the requirements; 
 | CAT-INSTALL-R02 | A visitor who is known to have the app installed is not asked to install it | — | 006–008, 024 |
 | CAT-INSTALL-R03 | The install offer does not block reading and closes only through its own buttons | — | 009–010 |
 | CAT-INSTALL-R04 | Accepting the offer starts installation in the way the device supports | — | 011–015 |
-| CAT-INSTALL-R05 | A refused offer stays away for 14 days, and after the third refusal it is not shown again | — | 016–019, 028 |
-| CAT-INSTALL-R06 | A visitor who is not using the installed app can start installation from the song list wherever the browser offers a way | — | 020–022, 026, 027, 029 |
+| CAT-INSTALL-R05 | A refused offer stays away for 14 days, and after the third refusal it is not shown again | — | 016–019 |
 | CAT-INSTALL-R07 | The installed app opens on the song list | — | 023 |
 | CAT-INSTALL-R08 | Inside a messenger's own browser the offer tells the visitor to open the songbook in the main browser | — | 025 |
 
@@ -185,13 +185,13 @@ Feature: App installation
   @CAT-INSTALL-R05
   Rule: A refused offer stays away for 14 days, and after the third refusal it is not shown again
 
-    @CAT-INSTALL-016 @approved @happy @device-memory
+    @CAT-INSTALL-016 @proposed @happy @device-memory
     Scenario: Refusing the offer
       Given the install offer is shown
       When the visitor taps "Не зараз"
       Then the offer closes
       And one refusal is counted
-      And the message "Встановити можна будь-коли зі списку пісень" is shown
+      And the message "Встановити можна будь-коли в налаштуваннях браузера" is shown
 
     @CAT-INSTALL-017 @approved @edge @device-memory @invitation
     Scenario Outline: Return after one refusal
@@ -216,55 +216,6 @@ Feature: App installation
       Given the visitor ended a session with the offer on screen, without tapping its buttons
       When the visitor opens a second different song in a new session
       Then the offer is shown
-
-    @CAT-INSTALL-028 @approved @edge @device-memory
-    Scenario: Install dialog from the song list cancelled
-      Given the device's install dialog is open after a tap on "Встановити застосунок"
-      When the visitor cancels the dialog
-      Then no refusal is counted
-
-  @CAT-INSTALL-R06
-  Rule: A visitor who is not using the installed app can start installation from the song list wherever the browser offers a way
-
-    @CAT-INSTALL-020 @approved @happy
-    Scenario: Installing after an accidental refusal
-      Given the visitor tapped "Не зараз" by mistake
-      When the visitor taps "Встановити застосунок" on the song list
-      Then installation starts as after a tap on "Встановити" in the offer
-
-    @CAT-INSTALL-021 @approved @edge @device-memory
-    Scenario: Link stays after the third refusal
-      Given the visitor has refused the offer 3 times
-      When the visitor opens the song list
-      Then the link "Встановити застосунок" is shown
-
-    @CAT-INSTALL-022 @approved @edge
-    Scenario: No link in the installed app
-      Given the visitor started the installed app
-      When the song list opens
-      Then the link "Встановити застосунок" is not shown
-
-    @CAT-INSTALL-026 @approved @edge @device-memory
-    Scenario: "Вже встановлено" tapped by mistake
-      Given the visitor tapped "Вже встановлено" without having the app
-      When the visitor opens the song list
-      Then the link "Встановити застосунок" is shown
-
-    @CAT-INSTALL-027 @approved @edge
-    Scenario: No link where the browser offers no way to install
-      Given the browser has no install dialog
-      And the device is not an iPhone or iPad
-      And it is not a messenger's own browser
-      When the visitor opens the song list
-      Then the link "Встановити застосунок" is not shown
-
-    @CAT-INSTALL-029 @approved @edge
-    Scenario: Closing the steps opened from the song list
-      Given the visitor uses Safari on an iPhone or iPad
-      And the install steps are shown after a tap on "Встановити застосунок"
-      When the visitor taps the "×" icon
-      Then the steps close
-      And no refusal is counted
 
   @CAT-INSTALL-R07
   Rule: The installed app opens on the song list

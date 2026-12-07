@@ -1,5 +1,15 @@
 # Changelog — CAT-INSTALL
 
+## [Unreleased]
+### Proposed
+- CAT-INSTALL-016 — the message after a refusal points to the browser's settings instead of the song list (Source: BA)
+
+## [0.4.0] - 2026-12-07
+### Removed
+- CAT-INSTALL-R06 — install link on the song list; the visitor installs from the browser's own settings (Source: BA)
+- CAT-INSTALL-020, 021, 022, 026, 027, 029 — scenarios of the install link (Source: BA)
+- CAT-INSTALL-028 — cancelling a dialog opened from the link (Source: BA)
+
 ## [0.3.0] - 2026-12-07
 ### Added
 - CAT-INSTALL-027 — no install link where the browser offers no way to install (Source: BA)

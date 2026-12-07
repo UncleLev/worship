@@ -30,6 +30,6 @@ Lets any visitor find a song and read its lyrics, optionally with chords in a ch
 | Section | `SongBlockType` | A named part of a song (Verse, Chorus, Bridge) | "block" in code |
 | Session | — | One continuous use of the songbook, until the visitor closes the tab or the installed app. Reloading a page does not end it | Not an editor sign-in session |
 | Installed app | — | The songbook added to the device with its own icon | Not an app store app |
-| Install offer | — | The unprompted message that proposes installation | Not the install link on the song list |
+| Install offer | — | The unprompted message that proposes installation | — |
 | Refusal | — | A tap on "Не зараз", or cancelling the device's install dialog opened from the offer | Ignoring the offer is not a refusal |
 | Chord line | `BlockType.chords` | A line recognised as chords; all other lines are lyric lines | |

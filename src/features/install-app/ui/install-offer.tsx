@@ -8,7 +8,6 @@ import {
   markAlreadyInstalled,
   promptInstall,
   recordRefusal,
-  setLinkStepsOpen,
   useInstall,
 } from '../model/use-install';
 import {
@@ -25,19 +24,15 @@ import {
 type Phase = 'offer' | 'steps' | 'thanks' | 'closed';
 
 const THANKS_MS = 5000;
-const THANKS_TEXT = 'Встановити можна будь-коли зі списку пісень';
+const THANKS_TEXT = 'Встановити можна будь-коли в налаштуваннях браузера';
 
-// The only place a bottom panel is rendered: the offer, its follow-ups, and the
-// steps opened from the song list link.
+// The only place a bottom panel is rendered: the offer and its follow-ups.
 export function InstallOffer() {
   const pathname = usePathname();
   const snap = useInstall();
   const [phase, setPhase] = useState<Phase>('offer');
 
   const eligible = shouldShowOffer({ ...snap, pathname, now: Date.now() });
-
-  // Leaving the song list closes the steps the link opened.
-  useEffect(() => setLinkStepsOpen(false), [pathname]);
 
   useEffect(() => {
     if (phase !== 'thanks') return;
@@ -49,14 +44,6 @@ export function InstallOffer() {
     // After "Не зараз" the offer is no longer eligible, but its line stays up
     // for a moment so the visitor sees it.
     const open = phase === 'thanks' || (phase !== 'closed' && eligible);
-    // The link's steps replace the offer. Closing them is not a refusal (029).
-    if (snap.linkStepsOpen) {
-      return (
-        <InstallPanel onClose={() => setLinkStepsOpen(false)}>
-          <IosStepsText />
-        </InstallPanel>
-      );
-    }
     if (!open) return null;
 
     if (phase === 'thanks') {
